@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THANAPHAT GAME SHOP</title>
+<style>
+body{margin:0;font-family:sans-serif;color:white;background:radial-gradient(circle,#0f0c29,#302b63,#000);}
+.page{display:none;padding:10px;text-align:center;}
+.active{display:block;}
+h1{margin:20px;text-shadow:0 0 20px #ff00ff;}
+.btn{background:linear-gradient(45deg,#ff00cc,#3333ff);border:none;color:white;padding:15px 20px;margin:10px;border-radius:20px;font-size:18px;box-shadow:0 0 15px #ff00ff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+.card{background:#111;padding:15px;border-radius:15px;box-shadow:0 0 15px #ff00ff;}
+input{padding:12px;border-radius:10px;border:none;width:90%;margin:10px;}
+#cart{position:fixed;top:10px;right:10px;background:black;padding:10px;border-radius:10px;box-shadow:0 0 15px #ff00ff;}
+.messenger{position:fixed;bottom:20px;left:20px;background:#0084ff;padding:15px 20px;border-radius:50px;box-shadow:0 0 15px #0084ff;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+</style>
+</head>
+
+<body>
+
+<div id="cart">🛒 <span id="total">0</span>฿</div>
+
+<div id="home" class="page active">
+<h1>💎 THANAPHAT SHOP 💎</h1>
+<button class="btn" onclick="go('ff')">🔥 Free Fire</button>
+<button class="btn" onclick="go('rov')">⚔️ ROV</button>
+</div>
+
+<div id="ff" class="page">
+<h1>🔥 Free Fire</h1>
+<button class="btn" onclick="go('home')">⬅ กลับ</button>
+<input id="uid" placeholder="กรอก UID">
+<div id="fflist" class="grid"></div>
+<button class="btn" onclick="buy()">สั่งซื้อ</button>
+</div>
+
+<div id="rov" class="page">
+<h1>⚔️ ROV</h1>
+<button class="btn" onclick="go('home')">⬅ กลับ</button>
+<input id="uid2" placeholder="กรอก UID">
+<div id="rovlist" class="grid"></div>
+<button class="btn" onclick="buy()">สั่งซื้อ</button>
+</div>
+
+<a href="https://m.me/thanaphatla52" target="_blank">
+<div class="messenger">💬 แชท</div>
+</a>
+
+<script>
+let cart=[];
+
+const ff=[
+{n:"33💎",p:11},{n:"68💎",p:22},{n:"172💎",p:50},
+{n:"310💎",p:93},{n:"517💎",p:180},{n:"690💎",p:200},
+{n:"862💎",p:250},{n:"1052💎",p:300},{n:"1224💎",p:350},
+{n:"1801💎",p:500},{n:"1973💎",p:550},{n:"2111💎",p:590},
+{n:"2318💎",p:650},{n:"3698💎",p:1000},{n:"5499💎",p:1500},
+{n:"6551💎",p:1800},{n:"7396💎",p:2000},{n:"9197💎",p:2500},
+{n:"11094💎",p:3000}
+];
+
+const rov=[
+{n:"11",p:10},{n:"24",p:20},{n:"60",p:55},{n:"84",p:70},
+{n:"110",p:100},{n:"185",p:185},{n:"209",p:170},{n:"220",p:219},
+{n:"295",p:240},{n:"306",p:350},{n:"370",p:365},{n:"405",p:330},
+{n:"430",p:350},{n:"480",p:390},{n:"555",p:450},{n:"620",p:609},
+{n:"680",p:510},{n:"704",p:570},{n:"730",p:590},{n:"790",p:640}
+];
+
+function render(){
+document.getElementById("fflist").innerHTML=ff.map(i=>`
+<div class='card'>${i.n}<br>${i.p}฿<br>
+<button onclick="add('${i.n}',${i.p})">เพิ่ม</button></div>`).join("");
+
+document.getElementById("rovlist").innerHTML=rov.map(i=>`
+<div class='card'>${i.n}🎟️<br>${i.p}฿<br>
+<button onclick="add('${i.n}',${i.p})">เพิ่ม</button></div>`).join("");
+}
+
+function add(n,p){
+cart.push({n,p});
+update();
+}
+
+function update(){
+let t=0;
+cart.forEach(i=>t+=i.p);
+document.getElementById("total").innerText=t;
+}
+
+function go(p){
+document.querySelectorAll(".page").forEach(e=>e.classList.remove("active"));
+document.getElementById(p).classList.add("active");
+}
+
+function buy(){
+let uid = document.getElementById("uid")?.value || document.getElementById("uid2")?.value;
+if(!uid){alert("กรอก UID");return;}
+if(cart.length==0){alert("ไม่มีสินค้า");return;}
+
+let total=0;
+cart.forEach(i=>total+=i.p);
+
+let order="TP"+Date.now();
+let list=cart.map(i=>"- "+i.n+" "+i.p+"฿").join("%0A");
+
+let msg="📦 ออเดอร์ใหม่%0Aเลข: "+order+
+"%0AUID: "+uid+
+"%0A"+list+
+"%0Aรวม: "+total+" บาท";
+
+window.open("https://m.me/thanaphatla52?text="+msg);
+
+cart=[];
+update();
+}
+
+render();
+</script>
+
+</body>
+</html>
